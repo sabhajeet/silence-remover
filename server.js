@@ -6,10 +6,23 @@ const fs=require("fs")
 
 const app=express()
 
+
+if (!fs.existsSync("uploads")) {
+  fs.mkdirSync("uploads")
+}
+
+if (!fs.existsSync("outputs")) {
+  fs.mkdirSync("outputs")
+}
+
 const upload=multer({dest:"uploads/"})
 
 app.use(express.static("public"))
 app.use("/outputs",express.static("outputs"))
+
+
+
+
 
 app.post("/process",upload.single("audio"),(req,res)=>{
 
